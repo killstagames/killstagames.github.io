@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dem e il giallo di San Giorgio</title>
+<meta name="theme-color" content="#120a06">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>html,body{margin:0;height:100%;background:#120a06;overflow:hidden}#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#120a06}#game{width:min(100vw,calc(100vh * 16 / 9));height:min(100vh,56.25vw);width:min(100vw,calc(100dvh * 16 / 9));height:min(100dvh,56.25vw);display:block;cursor:crosshair;touch-action:none;user-select:none}#rotate{display:none;position:fixed;inset:0;z-index:10;background:#120a06;color:#ffe9a8;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 22px/1.4 system-ui,sans-serif}#rotate .phone{font-size:72px;animation:turn 2s ease-in-out infinite}#rotate-go{margin-top:18px;padding:14px 22px;border:2px solid #ffd860;border-radius:12px;background:#5a3b24;color:#ffe9a8;font:700 20px system-ui,sans-serif}#rotate .hint{font-size:17px;font-weight:400;opacity:.85}@keyframes turn{0%,30%{transform:rotate(0)}60%,to{transform:rotate(-90deg)}}@media(orientation:portrait)and (pointer:coarse){#rotate{display:flex}}#game.fill{width:100vw;height:100vh;height:100dvh}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="game" width="1920" height="1080"></canvas></div>
+  <div id="rotate" aria-live="polite"><div class="phone">📱</div><p>Gira il telefono in orizzontale per giocare</p><button id="rotate-go">Lo schermo non gira? Tocca qui</button><p class="hint">Oppure sblocca la rotazione automatica del telefono.</p></div>
+<script>
+// Keeps the canvas sized to the real window after the phone is rotated back and forth.
+(function(){var g=document.getElementById('game');if(!g)return;
+function fit(){var w=window.innerWidth,h=window.innerHeight,f=g.classList.contains('fill'),cw=f?w:Math.min(w,h*16/9),ch=f?h:cw*9/16;g.style.width=cw+'px';g.style.height=ch+'px'}
+function later(){fit();setTimeout(fit,150);setTimeout(fit,600)}
+['resize','orientationchange','fullscreenchange'].forEach(function(e){window.addEventListener(e,later)});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',later);
+new MutationObserver(fit).observe(g,{attributes:true,attributeFilter:['class']});
+setInterval(fit,500);fit()})();
+</script>
+<script src="game.7290b73b8c.js"></script>
+<script src="install.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});</script>
+</body>
+</html>

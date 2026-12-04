@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>KillSta Games</title>
+  <subtitle>Nuovi giochi / New games</subtitle>
+  <link href="https://killstagames.github.io/feed.xml" rel="self"/>
+  <link href="https://killstagames.github.io/"/>
+  <id>https://killstagames.github.io/</id>
+  <updated>2026-12-04T00:00:00Z</updated>
+  <entry>
+    <title>Cucina Pasticcio / Kitchen Rebelot</title>
+    <link href="https://killstagames.github.io/gioco-cucina-pasticcio.html"/>
+    <id>https://killstagames.github.io/game/cucina-pasticcio</id>
+    <updated>2026-12-04T00:00:00Z</updated>
+    <summary>Clienti buffi e ricette da preparare al volo: acchiappa gli ingredienti che volano e portali al cliente prima che perda la pazienza. — Funny customers and dishes to make on the fly: catch the flying ingredients and carry them to the customer before they lose patience.</summary>
+  </entry>
+  <entry>
+    <title>L'Isola Maya / The Maya Island</title>
+    <link href="https://killstagames.github.io/gioco-isola-maya.html"/>
+    <id>https://killstagames.github.io/game/isola-maya</id>
+    <updated>2026-12-02T00:00:00Z</updated>
+    <summary>La seconda avventura: naufrago ai tempi dei Maya, devi calmare un vulcano brontolone. — The second adventure: shipwrecked in Maya times, you must calm a grumbling volcano.</summary>
+  </entry>
+  <entry>
+    <title>Marble / Marble</title>
+    <link href="https://killstagames.github.io/gioco-marble.html"/>
+    <id>https://killstagames.github.io/game/marble</id>
+    <updated>2026-12-01T00:00:00Z</updated>
+    <summary>Biglie su pista in 3D: precisione, fisica e piste sospese nel vuoto. — Marbles on a 3D track: precision, physics and tracks hanging in mid-air.</summary>
+  </entry>
+  <entry>
+    <title>Il Faro di Isola Pernacchia / The Lighthouse of Pernacchia Island</title>
+    <link href="https://killstagames.github.io/gioco-faro-isola-pernacchia.html"/>
+    <id>https://killstagames.github.io/game/faro-isola-pernacchia</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Il faro dell'isola si è spento: un'avventura comica tra moli, grotte e pirati. — The island lighthouse has gone dark: a comic adventure of piers, caves and pirates.</summary>
+  </entry>
+  <entry>
+    <title>Astro Razzo / Astro Rocket</title>
+    <link href="https://killstagames.github.io/gioco-astro-razzo.html"/>
+    <id>https://killstagames.github.io/game/astro-razzo</id>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Invasione delle verdure spaziali: spara a broccoli e carote con il tuo razzo, da soli o in due. — Space vegetables are invading: blast broccoli and carrots from your rocket, alone or with a friend.</summary>
+  </entry>
+  <entry>
+    <title>Dem e il giallo di San Giorgio / Dem and the San Giorgio Mystery</title>
+    <link href="https://killstagames.github.io/gioco-giallo-di-san-giorgio.html"/>
+    <id>https://killstagames.github.io/game/giallo-di-san-giorgio</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Un delitto, una reliquia rubata e un drago come testimone: indaga punto per punto. — A murder, a stolen relic and a dragon as the key witness: investigate clue by clue.</summary>
+  </entry>
+</feed>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Schemi - Biglie</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #1e272e; color: #f1f2f6; display: flex; height: 100vh; }
+    #panel { width: 270px; padding: 12px; overflow-y: auto; background: #2f3542; box-sizing: border-box; }
+    #panel h1 { font-size: 18px; margin: 0 0 8px; }
+    #panel h2 { font-size: 13px; margin: 14px 0 6px; color: #a4b0be; text-transform: uppercase; }
+    .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    button { background: #57606f; color: #fff; border: 0; border-radius: 6px; padding: 7px 6px; cursor: pointer; font-size: 13px; }
+    button.active { background: #1e90ff; }
+    button.primary { background: #2ed573; color: #1e272e; font-weight: bold; }
+    label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 4px 0; gap: 6px; }
+    input[type=number], input[type=text] { width: 90px; background: #1e272e; color: #fff; border: 1px solid #57606f; border-radius: 4px; padding: 3px; }
+    textarea { width: 100%; height: 140px; box-sizing: border-box; background: #1e272e; color: #7bed9f; font: 11px monospace; border: 1px solid #57606f; }
+    #help { font-size: 12px; color: #a4b0be; min-height: 32px; margin-top: 8px; }
+    #hint { font-size: 12px; color: #ffa502; min-height: 16px; }
+    #stage { flex: 1; overflow: auto; background: #0f1418; }
+    canvas { display: block; cursor: crosshair; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h1>✏️ Editor Schemi</h1>
+    <label>Nome <input type="text" id="opt-name" value="Il Mio Schema"></label>
+    <h2>Strumento</h2>
+    <div class="tools" id="tools">
+      <button data-tool="segment" class="active">Tratto</button>
+      <button data-tool="start">Partenza</button>
+      <button data-tool="finish">Arrivo</button>
+      <button data-tool="checkpoint">Tappa</button>
+      <button data-tool="speedPad">Turbo</button>
+      <button data-tool="enemy">Nemico</button>
+      <button data-tool="hole">Buco</button>
+      <button data-tool="bumper">Respingente</button>
+      <button data-tool="magnet">Calamita</button>
+      <button data-tool="loop">Giro morte</button>
+      <button data-tool="erase">Cancella</button>
+    </div>
+    <h2>Nuovo tratto</h2>
+    <label>Larghezza <input type="number" id="opt-width" value="120" step="10" min="40"></label>
+    <label>Quota fine <input type="number" id="opt-z" value="0" step="10"></label>
+    <label>Senza sponde <input type="checkbox" id="opt-open"></label>
+    <label>Doppio binario <input type="checkbox" id="opt-rails"></label>
+    <div id="help"></div>
+    <div id="hint"></div>
+    <h2>Schema</h2>
+    <div class="tools">
+      <button class="primary" id="btn-play">▶ Prova</button>
+      <button class="primary" id="btn-save">💾 Salva</button>
+      <button id="btn-undo">↶ Annulla</button>
+      <button id="btn-export">Esporta</button>
+      <button id="btn-import">Importa</button>
+      <button id="btn-new">Nuovo</button>
+    </div>
+    <textarea id="json" placeholder="Esporta qui il testo dello schema, o incollane uno e premi Importa"></textarea>
+  </div>
+  <div id="stage"><canvas id="canvas"></canvas></div>
+
+  <script src="js/viewframe.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>

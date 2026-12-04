@@ -1,0 +1,17 @@
+# KillSta Games
+
+> Giochi artigianali e gratuiti da giocare subito nel browser, in italiano e inglese: niente da pagare, niente registrazione. Free handcrafted games to play right in the browser.
+
+## Giochi / Games
+
+- [Il Faro di Isola Pernacchia](https://killstagames.github.io/gioco-faro-isola-pernacchia.html): Il faro dell'isola si è spento: un'avventura comica tra moli, grotte e pirati. / The island lighthouse has gone dark: a comic adventure of piers, caves and pirates.
+- [L'Isola Maya](https://killstagames.github.io/gioco-isola-maya.html): La seconda avventura: naufrago ai tempi dei Maya, devi calmare un vulcano brontolone. / The second adventure: shipwrecked in Maya times, you must calm a grumbling volcano.
+- [Astro Razzo](https://killstagames.github.io/gioco-astro-razzo.html): Invasione delle verdure spaziali: spara a broccoli e carote con il tuo razzo, da soli o in due. / Space vegetables are invading: blast broccoli and carrots from your rocket, alone or with a friend.
+- [Cucina Pasticcio](https://killstagames.github.io/gioco-cucina-pasticcio.html): Clienti buffi e ricette da preparare al volo: acchiappa gli ingredienti che volano e portali al cliente prima che perda la pazienza. / Funny customers and dishes to make on the fly: catch the flying ingredients and carry them to the customer before they lose patience.
+- [Marble](https://killstagames.github.io/gioco-marble.html): Biglie su pista in 3D: precisione, fisica e piste sospese nel vuoto. / Marbles on a 3D track: precision, physics and tracks hanging in mid-air.
+- [Dem e il giallo di San Giorgio](https://killstagames.github.io/gioco-giallo-di-san-giorgio.html): Un delitto, una reliquia rubata e un drago come testimone: indaga punto per punto. / A murder, a stolen relic and a dragon as the key witness: investigate clue by clue.
+
+## Altro / More
+
+- [Privacy](https://killstagames.github.io/privacy.html): come vengono trattati i dati / how data is handled
+- [Novità (RSS)](https://killstagames.github.io/feed.xml): nuovi giochi / new games

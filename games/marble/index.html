@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Marble</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="shortcut icon" href="icon.ico">
+</head>
+<body>
+  <div id="game-container">
+    <!-- Canvas Principale di Gioco -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Overlay HUD Superiore -->
+    <div id="hud">
+      <!-- Pannello Vite del Giocatore -->
+      <div class="hud-panel lives-panel">
+        <span class="hud-label">Vite Giocatore</span>
+        <div id="lives-container" class="lives-container">
+          <span class="heart">❤️</span>
+          <span class="heart">❤️</span>
+          <span class="heart">❤️</span>
+        </div>
+      </div>
+
+      <!-- Pannello Schema e Progresso Pista -->
+      <div class="hud-panel level-panel" id="level-panel-btn" title="Clicca per scegliere lo Schema">
+        <div class="level-title">
+          <span id="level-badge" class="level-badge">1/6</span>
+          <span id="level-name">Pista Smeraldo</span>
+        </div>
+        <div class="progress-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <!-- Pannello Destro: Timer e Controlli -->
+      <div class="hud-panel right-panel">
+        <div class="timer-box">
+          <span class="hud-label">Tempo</span>
+          <span id="timer-value" class="timer-value">00:00.0</span>
+          <span id="timer-best" class="timer-best">Record --:--.-</span>
+        </div>
+        <button id="btn-vehicle" class="btn-icon btn-mode" title="Gioca con la macchinina stile Micro Machines, vista da dietro come nei rally (Tasto C)">🏎️ Auto</button>
+        <button id="btn-levels" class="btn-icon btn-subtle" title="Scegli Schema">🏁 Schemi</button>
+        <a href="editor.html" class="btn-icon btn-subtle" title="Disegna un tuo schema (Editor)">✏️</a>
+        <button id="btn-options" class="btn-icon btn-subtle" title="Opzioni Pista e Biglia">⚙️</button>
+        <button id="btn-view" class="btn-icon btn-view" title="Cambia visuale della telecamera (Tasto V)">🎥 3D</button>
+        <button id="btn-mute" class="btn-icon" title="Attiva/Disattiva Audio (M)">🔊</button>
+        <button id="btn-pause" class="btn-icon" title="Pausa (P o Esc)">⏸️</button>
+      </div>
+    </div>
+
+    <!-- Banner Notifiche Centrale (Danno, Fuori pista, Traguardo, Checkpoint) -->
+    <div id="notification-banner"></div>
+
+    <!-- Guida Comandi (In basso a sinistra su Desktop) -->
+    <div id="controls-hint">
+      <span id="hint-drive">Guida: <span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span> o <span class="kbd">↑</span><span class="kbd">←</span><span class="kbd">↓</span><span class="kbd">→</span></span>
+      <span>Freno: <span class="kbd">Spazio</span></span>
+      <span>Camera: <span class="kbd">V</span></span>
+      <span>Veicolo: <span class="kbd">C</span></span>
+      <span>Ruota: <span class="kbd">Shift</span>+<span class="kbd">←</span><span class="kbd">→</span> o trascina col tasto destro</span>
+      <span>Fantasma record: <span class="kbd">G</span></span>
+      <span>Riavvia: <span class="kbd">R</span></span>
+    </div>
+
+    <!-- Controlli Touch a Schermo (per Mobile o Touchscreen) -->
+    <div id="touch-controls">
+      <div class="touch-gyro-row">
+        <button id="touch-gyro" class="touch-btn touch-gyro" title="Muovi la biglia inclinando il telefono">📱 Inclina</button>
+        <button id="touch-gyro-center" class="touch-btn touch-gyro" title="La posizione attuale del telefono diventa quella di riposo" hidden>🎯 Centra</button>
+      </div>
+      <div class="touch-dpad">
+        <button id="touch-up" class="touch-btn touch-up">▲</button>
+        <button id="touch-left" class="touch-btn touch-left">◀</button>
+        <button id="touch-brake" class="touch-btn touch-brake">STOP</button>
+        <button id="touch-right" class="touch-btn touch-right">▶</button>
+        <button id="touch-down" class="touch-btn touch-down">▼</button>
+      </div>
+    </div>
+
+    <!-- Radar / Minimappa (In basso a destra) -->
+    <div id="minimap-container">
+      <canvas id="minimap-canvas"></canvas>
+    </div>
+
+    <!-- MODALE: SELETTORE SCHEMI -->
+    <div id="levelselect-modal" class="modal-overlay">
+      <div class="modal-card wide-card">
+        <div class="modal-icon">🏁</div>
+        <h2 class="modal-title">Seleziona lo Schema</h2>
+        <p class="modal-desc">Scegli tra gli schemi di gara disponibili:</p>
+        <div class="levels-grid" id="levels-grid-container">
+          <!-- Popolato dinamicamente da game.js -->
+        </div>
+        <div class="modal-buttons levels-buttons" style="margin-top: 20px;">
+          <button id="btn-reorder-levels" class="btn-secondary" title="Sposta gli schemi con le frecce o trascinandoli">
+            <span>↕️ Riordina</span>
+          </button>
+          <button id="btn-reset-order" class="btn-secondary" hidden>
+            <span>↺ Ordine originale</span>
+          </button>
+          <button id="btn-close-levels" class="btn-secondary">
+            <span>Chiudi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE: OPZIONI PISTA & BIGLIA -->
+    <div id="options-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon">⚙️</div>
+        <h2 class="modal-title">Opzioni Pista & Biglia</h2>
+        <p class="modal-desc">Personalizza il gameplay e l'aspetto della biglia</p>
+        
+        <div class="options-group">
+          <label class="opt-label">Veicolo:</label>
+          <div class="btn-toggle-group">
+            <button id="opt-vehicle-marble" class="btn-toggle active">🔵 Biglia</button>
+            <button id="opt-vehicle-car" class="btn-toggle" title="Guidata da dietro come nei rally: W/S gas e freno, A/D sterzo, Spazio freno a mano">🏎️ Macchinina</button>
+          </div>
+        </div>
+
+        <div class="options-group">
+          <label class="opt-label">Tappe Numerate & Ripartenza da Checkpoint:</label>
+          <div class="btn-toggle-group">
+            <button id="opt-cp-on" class="btn-toggle active">Attive (Ripartenza da Tappa)</button>
+            <button id="opt-cp-off" class="btn-toggle">Disattive</button>
+          </div>
+        </div>
+
+        <div class="options-group">
+          <label class="opt-label">Skin Biglia:</label>
+          <div class="skin-selector">
+            <button class="skin-btn active" data-skin="chrome" title="Biglia d'Acciaio Cromata a Specchio">⚪ Acciaio Cromato</button>
+            <button class="skin-btn" data-skin="glass" title="Biglia di Vetro Azzurra">🔵 Vetro Azzurro</button>
+            <button class="skin-btn" data-skin="ruby" title="Biglia Rubino Ardente">🔴 Rubino</button>
+            <button class="skin-btn" data-skin="neon" title="Biglia Cyber Elettrica">🟢 Cyber Neon</button>
+          </div>
+        </div>
+
+        <div class="modal-buttons" style="margin-top: 24px;">
+          <button id="btn-close-options" class="btn-primary">
+            <span>Salva e Chiudi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE: GAME OVER -->
+    <div id="gameover-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon">💀</div>
+        <h2 class="modal-title game-over">GAME OVER</h2>
+        <p id="gameover-desc" class="modal-desc">Hai perso tutte e 3 le vite disponibili!</p>
+        <div class="modal-buttons">
+          <button id="btn-retry-level" class="btn-primary">
+            <span>🔄 Riprova questo Schema (3 Vite)</span>
+          </button>
+          <button id="btn-restart-all" class="btn-secondary">
+            <span>Ricomincia dall'Inizio (Schema 1)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE: LIVELLO COMPLETATO -->
+    <div id="levelclear-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon">🚩</div>
+        <h2 id="levelclear-title" class="modal-title level-cleared">Schema Superato!</h2>
+        <div id="levelclear-stars" class="result-stars"></div>
+        <p id="levelclear-time" class="result-time"></p>
+        <p id="levelclear-desc" class="modal-desc">Ottimo controllo della biglia. Pronto per la prossima pista?</p>
+        <div class="modal-buttons">
+          <button id="btn-next-level" class="btn-primary">
+            <span>Passa allo Schema Successivo ➔</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE: VITTORIA FINALE -->
+    <div id="victory-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon">🏆</div>
+        <h2 class="modal-title victory">VITTORIA TOTALE!</h2>
+        <div id="victory-stars" class="result-stars"></div>
+        <p id="victory-time" class="result-time"></p>
+        <p id="victory-desc" class="modal-desc">Sei un maestro delle biglie! Hai completato con successo tutti gli schemi del gioco!</p>
+        <div class="modal-buttons">
+          <button id="btn-victory-restart" class="btn-primary">
+            <span>🎮 Gioca di Nuovo (dall'Inizio)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODALE: PAUSA -->
+    <!-- Telefono: si gioca in orizzontale inclinando il telefono -->
+    <div id="phone-start-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon">📱</div>
+        <h2 class="modal-title">Si gioca inclinando il telefono</h2>
+        <p class="modal-desc">Tieni il telefono in orizzontale, comodo, come lo terrai per giocare: sarà la posizione "in piano". Poi inclinalo e la biglia rotola da quella parte. Il tasto 🎯 Centra la rimette in piano quando vuoi.</p>
+        <div class="modal-buttons">
+          <button id="btn-phone-start" class="btn-primary">
+            <span>▶ Gioca</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="modal-icon">⏸️</div>
+        <h2 class="modal-title">Gioco in Pausa</h2>
+        <p class="modal-desc">Prenditi una pausa prima di affrontare la pista.</p>
+        <div class="modal-buttons">
+          <button id="btn-resume" class="btn-primary">
+            <span>Riprendi Partita</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script di Gioco (ordine sequenziale per compatibilità diretta sia web che locale) -->
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/viewframe.js"></script>
+  <script src="js/track.js"></script>
+  <script src="js/marble.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/renderer3d.js"></script>
+  <script src="js/gyro.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

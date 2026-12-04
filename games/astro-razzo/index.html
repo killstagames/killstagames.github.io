@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Astro Razzo - Invasione delle Verdure Spaziali</title>
+  <meta name="theme-color" content="#05060f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="game" width="960" height="640"></canvas>
+
+  <div id="menu" class="panel">
+    <h1>🚀 ASTRO RAZZO</h1>
+    <h2>Invasione delle Verdure Spaziali 🥦🥕🍅</h2>
+    <div class="row">
+      <button id="btn1p" class="big">👦 1 Giocatore</button>
+      <button id="btn2p" class="big">👥 2 Giocatori</button>
+      <button id="btnNet" class="big">📱📱 Due telefoni</button>
+    </div>
+    <p id="netStatus" class="netok" hidden></p>
+    <button id="btnPlay" class="big play">▶ GIOCA! (Invio)</button>
+    <p class="hint">Oppure scegli un livello già sbloccato:</p>
+    <div id="levels"></div>
+    <div class="keys">
+      <div class="kb"><b style="color:#ff6b6b">GIOCATORE 1</b> — frecce: muovi · <b>Spazio</b>: spara · <b>Invio</b>: SUPER RUTTO 🥤</div>
+      <div class="kb"><b style="color:#6bbcff">GIOCATORE 2</b> — W A S D: muovi · <b>Tab</b>: spara · <b>Q</b>: SUPER RUTTO 🥤</div>
+      <div class="tc"><b style="color:#ff6b6b">1 giocatore</b> — levetta a sinistra: muovi · a destra <b>🔥</b> spara (tieni premuto) e <b>🥤</b> SUPER RUTTO</div>
+      <div class="tc">👥 In due si gioca dal computer, con la tastiera</div>
+      <div>🍕 colpo più forte · 🍦 scudo · 🍫 cuore · ⭐ 50 stelle = cuore bonus</div>
+      <div class="kb"><b>P</b> pausa · <b>F</b> schermo intero · <b>Esc</b> menu</div>
+      <div class="tc"><b>⏸</b> pausa · <b>☰</b> menu · tieni il telefono in orizzontale</div>
+    </div>
+    <div class="row small">
+      <span id="best"></span>
+      <button id="mute"></button>
+    </div>
+  </div>
+
+  <div id="overlay" class="panel" hidden>
+    <h1 id="ovTitle"></h1>
+    <p id="ovText"></p>
+    <button id="ovBtn" class="big play"></button>
+    <button id="ovMenu">Menu</button>
+  </div>
+
+  <!-- Two phones on the same Wi-Fi, linked directly (js/net.js). Nothing goes through the internet. -->
+  <div id="net" class="panel" hidden>
+    <h1>📱📱 Due telefoni</h1>
+    <div id="netChoose">
+      <p>Ognuno gioca sul suo telefono. <b>I due telefoni devono essere collegati alla stessa rete Wi-Fi</b> (non ai dati mobili). I telefoni si parlano direttamente: niente passa da internet.</p>
+      <p class="en">Each player uses their own phone. <b>Both phones must be on the same Wi-Fi network</b> (not mobile data). The phones talk to each other directly: nothing goes through the internet.</p>
+      <div class="row">
+        <button id="netHost" class="big play">🚀 Crea la partita<small>razzo rosso · red rocket</small></button>
+        <button id="netJoin" class="big">🔵 Unisciti<small>razzo blu · blue rocket</small></button>
+      </div>
+    </div>
+    <div id="netPair" hidden>
+      <div class="pair">
+        <div id="netQrBox"><canvas id="netQr"></canvas></div>
+        <div id="netCamBox" hidden><video id="netVideo" playsinline muted></video></div>
+        <div class="steps">
+          <p id="netStep"></p>
+          <p id="netStepEn" class="en"></p>
+          <button id="netScan" class="big play" hidden>📷 Leggi il suo codice</button>
+        </div>
+      </div>
+      <details id="netManual">
+        <summary>Niente fotocamera? Copia il codice a mano · No camera? Copy the code by hand</summary>
+        <textarea id="netMine" readonly rows="3"></textarea>
+        <div class="row"><button id="netCopy">📋 Copia · Copy</button></div>
+        <textarea id="netTheirs" rows="3" placeholder="Incolla qui il codice dell'altro telefono · Paste the other phone's code here"></textarea>
+        <div class="row"><button id="netUse">✅ Usa questo codice · Use this code</button></div>
+      </details>
+    </div>
+    <p id="netMsg" class="netmsg" hidden></p>
+    <div class="row">
+      <button id="netCont" class="big play" hidden>▶ Continua da solo · Continue alone</button>
+      <button id="netBack">Menu</button>
+    </div>
+    <p class="hint">Non si collega? Alcune reti (ospiti, hotel, scuola) non lasciano parlare i telefoni tra loro: prova il Wi-Fi di casa o l'hotspot di uno dei due telefoni.<br>Not connecting? Some networks (guest, hotel, school) keep phones apart: try your home Wi-Fi or one phone's hotspot.</p>
+  </div>
+
+  <div id="touch" hidden></div>
+
+  <div id="rotate" aria-live="polite">
+    <div class="phone">📱</div>
+    <p>Gira il telefono in orizzontale per giocare</p>
+    <button id="rotateGo">Lo schermo non gira? Tocca qui</button>
+    <p class="hint">Oppure sblocca la rotazione automatica del telefono.</p>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/touch.js"></script>
+  <script src="install.js"></script>
+</body>
+</html>

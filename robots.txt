@@ -1,0 +1,8 @@
+# KillSta Games: public, free site. Every search engine and AI assistant may read it.
+# To keep an AI crawler out, add for example:
+#   User-agent: GPTBot
+#   Disallow: /
+User-agent: *
+Allow: /
+
+Sitemap: https://killstagames.github.io/sitemap.xml

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Astro Razzo — KillSta Games</title>
+<link rel="canonical" href="https://killstagames.github.io/games/astro-razzo/">
+<meta http-equiv="refresh" content="0; url=../astro-razzo/">
+<script>
+// The game has moved: retire the old offline copy (service worker), then go to the new address.
+if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope.indexOf('/games/astro-fili/') > 0) r.unregister(); }); });
+location.replace('../astro-razzo/' + location.hash);
+</script>
+</head>
+<body><p>Il gioco ha un nuovo indirizzo: <a href="../astro-razzo/">Astro Razzo</a>.</p></body>
+</html>

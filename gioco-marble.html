@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- One page for every game: game.html?id=<id from js/games.js>. The content comes from the game's "details". -->
+  <title>Marble — KillSta Games</title>
+  <meta name="description" content="Una biglia d'acciaio, 39 piste sospese nel vuoto e una sola regola: non cadere.">
+  <link rel="canonical" href="https://killstagames.github.io/gioco-marble.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KillSta Games">
+  <meta property="og:title" content="Marble — KillSta Games">
+  <meta property="og:description" content="Una biglia d'acciaio, 39 piste sospese nel vuoto e una sola regola: non cadere.">
+  <meta property="og:url" content="https://killstagames.github.io/gioco-marble.html">
+  <meta property="og:image" content="https://killstagames.github.io/assets/games/marble/spirale.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://killstagames.github.io/#org","name":"KillSta Games","url":"https://killstagames.github.io/","logo":"https://killstagames.github.io/assets/favicon.svg"},{"@type":"VideoGame","@id":"https://killstagames.github.io/gioco-marble.html#game","name":"Marble","description":"Biglie su pista in 3D: precisione, fisica e piste sospese nel vuoto.","url":"https://killstagames.github.io/gioco-marble.html","image":"https://killstagames.github.io/assets/games/marble/spirale.jpg","genre":"Abilità e fisica in 3D","keywords":"Abilità, 3D","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"EUR"},"publisher":{"@id":"https://killstagames.github.io/#org"},"datePublished":"2026-12-01"}]}</script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script src="js/prefs.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="hero hero--compact">
+    <nav id="nav" class="nav"></nav>
+  </header>
+
+  <main id="game-page" class="section game" data-id="marble">
+    <a class="game__back" href="./#giochi">← Tutti i giochi</a>
+    <h1>Marble</h1>
+    <p class="lead">Una biglia d'acciaio, 39 piste sospese nel vuoto e una sola regola: non cadere.</p>
+    <div class="game__actions"><a class="button button--primary" href="games/marble/">▶ Gioca ora</a></div>
+    <img class="game__cover" src="assets/games/marble/spirale.jpg" alt="Marble">
+    <dl class="facts"><div><dt>Genere</dt><dd>Abilità e fisica in 3D</dd></div><div><dt>Giocatori</dt><dd>1</dd></div><div><dt>Si gioca con</dt><dd>Tastiera e mouse; sul telefono inclinando il telefono, in orizzontale</dd></div><div><dt>Livelli</dt><dd>39 schemi, più un editor per disegnare i tuoi</dd></div><div><dt>Lingua del gioco</dt><dd>Italiano</dd></div></dl>
+    <section class="game__section"><h2>La storia</h2><p>Guidi una biglia lungo piste in 3D sospese nel vuoto: curve strette, scale, salti, spirali, tubi e tratti da percorrere a testa in giù.</p><p>Lungo la strada ci sono altre biglie che fanno la guardia: se ti colpiscono perdi una vita. Le tappe numerate salvano i progressi, così dopo una caduta riparti da lì.</p><p>Sul telefono la biglia si guida inclinando il telefono. E se vuoi cambiare, al posto della biglia c'è anche una macchinina.</p></section>
+    <section class="game__section"><h2>Immagini del gioco</h2><div class="gallery"><a class="gallery__item" href="assets/games/marble/spirale.jpg" target="_blank"><img src="assets/games/marble/spirale.jpg" alt="La biglia sulla super spirale che si avvolge verso il buco centrale" loading="lazy"></a><a class="gallery__item" href="assets/games/marble/vulcano.jpg" target="_blank"><img src="assets/games/marble/vulcano.jpg" alt="Lo schema del vulcano: curve strette tra bordi gialli e rossi e tappe numerate" loading="lazy"></a><a class="gallery__item" href="assets/games/marble/tutti-i-pezzi.jpg" target="_blank"><img src="assets/games/marble/tutti-i-pezzi.jpg" alt="L'ultimo schema, con piste sovrapposte su più piani" loading="lazy"></a><a class="gallery__item" href="assets/games/marble/auto.jpg" target="_blank"><img src="assets/games/marble/auto.jpg" alt="La macchinina rossa al posto della biglia, vista da dietro" loading="lazy"></a></div></section>
+    <section class="game__section"><h2>Come si gioca</h2><ul class="game__list"><li>W A S D o le frecce per guidare, Spazio per frenare.</li><li>V = cambia telecamera, C = biglia o macchinina.</li><li>Shift + frecce sinistra/destra, oppure trascina col tasto destro, per ruotare la vista.</li><li>R = riavvia lo schema, G = biglia fantasma del tuo record, P o Esc = pausa, M = audio sì/no.</li><li>Hai 3 vite. Ogni schema dà fino a 3 stelle in base al tempo.</li><li>Sul telefono si gioca sempre in orizzontale: tocca «▶ Gioca» e muovi la biglia inclinando il telefono; «🎯 Centra» rimette in piano la posizione in cui lo tieni.</li><li>Record, stelle e schemi disegnati con l'editor restano salvati nel tuo browser.</li></ul></section>
+    <section class="game__section"><h2>Da sapere</h2><ul class="game__list"><li>Il gioco non ha file audio: i suoni sono generati al momento. La grafica 3D usa la libreria libera three.js (licenza MIT).</li><li>Qualcosa non va? Scrivimi a killstabra@gmail.com: così posso sistemarlo. Grazie per l'aiuto!</li></ul></section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
