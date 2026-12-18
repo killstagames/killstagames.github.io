@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cucina Pasticcio</title>
+  <meta name="description" content="Clienti buffi, ricette da preparare al volo: acchiappa gli ingredienti che volano e portali al cliente prima che perda la pazienza.">
+  <meta name="theme-color" content="#e5484d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- The pictures are drawn by js/art.js: every data-art="kind:id" is filled in when the page starts. -->
+
+  <!-- First launch: the player's name. It stays on this device only. -->
+  <section id="name" class="panel" hidden>
+    <h1><span class="art logo" data-art="symbol:hat"></span><span data-t="title"></span></h1>
+    <form id="nameForm">
+      <label for="nameInput" data-t="askName"></label>
+      <input id="nameInput" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false">
+      <p class="hint" data-t="nameHint"></p>
+      <div class="row">
+        <button type="submit" class="big go" data-t="nameOk"></button>
+        <button type="button" id="nameSkip" data-t="nameSkip"></button>
+      </div>
+    </form>
+  </section>
+
+  <section id="menu" class="panel" hidden>
+    <h1><span class="art logo" data-art="symbol:hat"></span><span data-t="title"></span></h1>
+    <div class="parade" data-mood="happy" aria-hidden="true">
+      <span class="art" data-art="customer:frog"></span>
+      <span class="art" data-art="customer:unicorn"></span>
+      <span class="art" data-art="customer:robot"></span>
+      <span class="art" data-art="customer:fox"></span>
+      <span class="art" data-art="customer:octo"></span>
+    </div>
+    <p id="hello" class="lead"></p>
+    <p class="hint" data-t="chooseDay"></p>
+    <div id="days"></div>
+    <ul class="how">
+      <li data-t="how1"></li>
+      <li data-t="how2"></li>
+      <li data-t="how3"></li>
+    </ul>
+    <div class="row wrap">
+      <button type="button" id="btnLang"></button>
+      <button type="button" id="btnMute"></button>
+      <button type="button" id="btnName" data-t="changeName"></button>
+    </div>
+  </section>
+
+  <!-- Shown before each day: the new recipe and what changes. -->
+  <section id="intro" class="panel" hidden>
+    <h1 id="introTitle"></h1>
+    <p class="hint" data-t="newRecipe"></p>
+    <p id="introDish" class="dishbig"></p>
+    <div id="introSteps" class="stepsbig"></div>
+    <p id="introTip" class="lead"></p>
+    <div class="row">
+      <button type="button" id="introGo" class="big go" data-t="start"></button>
+      <button type="button" id="introBack" data-t="menu"></button>
+    </div>
+  </section>
+
+  <main id="play" hidden>
+    <header class="hud">
+      <span id="hudDay" class="pill"></span>
+      <span id="hudTime" class="pill time">
+        <span class="art" data-art="symbol:clock"></span>
+        <span class="track"><i id="hudTimeFill"></i></span>
+        <b id="hudTimeText"></b>
+      </span>
+      <span id="hudScore" class="pill"><span class="art" data-art="symbol:star"></span><b id="hudScoreText"></b></span>
+      <span id="hudHearts" class="pill"></span>
+      <button type="button" id="btnPause" class="pausebtn" aria-label="Pausa"><i></i><i></i></button>
+    </header>
+    <div id="orders"></div>
+    <div class="counter"></div>
+    <div id="sky"></div>
+  </main>
+
+  <section id="pause" class="panel" hidden>
+    <h1 data-t="paused"></h1>
+    <div class="row">
+      <button type="button" id="pauseGo" class="big go" data-t="resume"></button>
+      <button type="button" id="pauseMenu" data-t="menu"></button>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <span id="resGuest" class="resguest" aria-hidden="true"></span>
+    <h1 id="resTitle"></h1>
+    <p id="resStars" class="starsbig"></p>
+    <p id="resText" class="lead"></p>
+    <p id="resBest" class="hint"></p>
+    <div class="row wrap">
+      <button type="button" id="resNext" class="big go" data-t="nextDay"></button>
+      <button type="button" id="resRetry" class="big" data-t="retry"></button>
+      <button type="button" id="resMenu" data-t="menu"></button>
+    </div>
+  </section>
+
+  <script src="js/rules.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/game.js"></script>
+  <script src="install.js"></script>
+</body>
+</html>

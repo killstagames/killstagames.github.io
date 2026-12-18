@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Merate Christmas Race</title>
+  <meta name="description" content="Merate Christmas Race: una corsa in macchina per le vie del centro di Merate, ricostruite a cartone dalle foto.">
+  <meta name="theme-color" content="#1f3a5f">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #9fd3f2; font: 16px/1.3 system-ui, sans-serif; color: #fff; }
+    canvas { display: block; touch-action: none; }
+    .hud { position: fixed; left: 0; right: 0; top: 0; display: flex; gap: 12px; align-items: center; padding: 10px 14px; pointer-events: none; text-shadow: 0 2px 0 #1f2a44; }
+    .hud b { font-size: 22px; }
+    .hud > :first-child { margin-left: auto; }   /* chips on the right, as before the title was removed */
+    .chip { background: #1f3a5fcc; border: 2px solid #fff; border-radius: 12px; padding: 4px 12px; text-shadow: none; }
+    .overlay { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; background: #1f3a5fd9; padding: 16px; overflow: auto; }
+    .overlay[hidden], .overlay [hidden] { display: none; }
+    #msg > div { background: none; border: 0; box-shadow: none; color: #fff; text-shadow: 0 2px 4px #0009; padding: 8px 12px 84px; max-width: 640px; }
+    #msg h1 { font-size: 40px; -webkit-text-stroke: 1px #fff; }
+    #msg .choose-title { margin: 0 0 4px; font-size: 24px; color: #fff; }
+    #msg:not(.choosing) .choose, #msg.choosing .menu { display: none; }
+    #msg .modes button { font-size: 20px; padding: 14px 22px; text-shadow: none; }
+    .menu-row { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-wrap: nowrap; justify-content: center; gap: 8px; padding: 0 10px; }
+    #msg .menu-row button { margin: 0; white-space: nowrap; text-shadow: none; }
+    .overlay > div { background: #fff; color: #1f2a44; border: 4px solid #1f2a44; border-radius: 18px; padding: 18px 24px; max-width: 460px; box-shadow: 0 8px 0 #1f2a44; }
+    #msg { background: #1f3a5f80; }
+    #msg h1 { margin: 0 0 6px; font-size: 30px; color: #d6322c; }
+    .overlay h2 { margin: 0 0 6px; color: #2a6fd6; }
+    .overlay p { margin: 8px 0; }
+    .overlay button { font: inherit; font-weight: 800; margin: 8px 3px 0; padding: 10px 18px; min-height: 44px; border-radius: 14px; border: 3px solid #1f2a44; background: #ffc93c; color: #1f2a44; cursor: pointer; }
+    .overlay button.second { background: #8fc3ff; }
+    .overlay button.plain { background: #fff; }
+    #btnGo { font-size: 22px; padding: 12px 30px; }
+    .modes { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+    .modes button { background: #fff; }
+    .modes button[aria-pressed="true"] { background: #ffc93c; box-shadow: inset 0 -4px 0 #1f2a4433; }
+    #msg .record { color: #d6322c; font-weight: 800; }
+    #tiltNote { font-size: 14px; }
+    #recordList { list-style: none; padding: 0; margin: 10px 0; }
+    #recordList button { width: 100%; display: flex; justify-content: space-between; gap: 18px; margin: 4px 0; background: #fff; font-size: 18px; }
+    #help .steps { text-align: left; font-size: 15px; }
+    #duelQr { display: block; margin: 10px auto; width: min(72vw, 300px); height: auto; image-rendering: pixelated; }
+    #duel input { width: 100%; box-sizing: border-box; font: 13px monospace; padding: 6px; }
+    #duel details { margin-top: 10px; text-align: left; font-size: 14px; }
+    #countdown { position: fixed; inset: 0; display: grid; place-items: center; font-size: 120px; font-weight: 900; color: #ffc93c; text-shadow: 0 6px 0 #1f2a44; pointer-events: none; }
+    #countdown[hidden] { display: none; }
+    .pad { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); display: none; gap: 10px; align-items: flex-end; }
+    .pad.left { left: max(14px, env(safe-area-inset-left)); }
+    .pad.right { right: max(14px, env(safe-area-inset-right)); }
+    .pad button { width: 72px; height: 72px; border-radius: 50%; border: 3px solid #fff; background: #1f3a5fb3; color: #fff; font-size: 30px; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .tilt .pad .steer { display: none; }
+    .tilt .pad button.big { width: 96px; height: 96px; font-size: 38px; }
+    .hud button { pointer-events: auto; font: inherit; color: #fff; cursor: pointer; }
+    .chip.best { background: #7a1f2acc; }
+    #rotate { display: none; position: fixed; inset: 0; z-index: 10; place-items: center; text-align: center; background: #1f3a5f; font-size: 22px; font-weight: 800; padding: 20px; }
+    #rotate span { display: block; font-size: 72px; animation: turn 1.6s ease-in-out infinite; }
+    @keyframes turn { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+    @media (pointer: coarse) {
+      .pad { display: flex; }
+      .keys-only { display: none; }
+    }
+    @media (max-width: 760px), (max-height: 460px) {
+      #msg h1 { font-size: 28px; }
+      .menu-row { gap: 4px; }
+      #msg .menu-row button { font-size: 13px; padding: 6px 10px; min-height: 38px; border-width: 2px; }
+    }
+    body:has(#msg:not([hidden])) .pad { display: none; }   /* no driving buttons over the menu */
+    #loader { position: fixed; inset: 0; z-index: 30; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; color: #fff;
+      background: radial-gradient(ellipse at 50% 30%, #2c4f80, #0f1d33 70%); transition: opacity .5s; }
+    #loader.done { opacity: 0; pointer-events: none; }
+    #loader h1 { margin: 0; font-size: clamp(26px, 6vw, 44px); color: #e8413b; -webkit-text-stroke: 1px #fff; text-shadow: 0 3px 6px #0008; }
+    #loader .flake { font-size: 44px; animation: spin 2.4s linear infinite; }
+    #loader .bar { width: min(260px, 60vw); height: 8px; border-radius: 4px; background: #ffffff26; overflow: hidden; }
+    #loader .bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #e8413b, #ffd54a, #3fa34d); animation: slide 1.2s ease-in-out infinite alternate; }
+    #loader p { margin: 0; font-weight: 700; opacity: .85; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes slide { from { transform: translateX(-10%); } to { transform: translateX(160%); } }
+    @media (prefers-reduced-motion: reduce) { #loader .flake, #loader .bar i { animation: none; } }
+    @media (pointer: coarse) and (orientation: portrait) { #rotate { display: grid; } }
+  </style>
+</head>
+<body>
+  <div id="loader" role="status" aria-live="polite">
+    <div class="flake" aria-hidden="true">❄</div>
+    <h1>Merate Christmas Race</h1>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <p id="loaderText">Caricamento…</p>
+  </div>
+  <script>
+    // Before the game itself arrives: the loading line in the player's language (same rule as js/i18n.js).
+    try {
+      const lang = localStorage.getItem('killsta-lang') || ((navigator.language || 'it').toLowerCase().startsWith('it') ? 'it' : 'en');
+      if (lang === 'en') document.getElementById('loaderText').textContent = 'Loading…';
+    } catch { /* storage blocked: keep Italian */ }
+  </script>
+  <div class="hud">
+    <span class="chip">⏱ <b id="time">0.0</b> s</span>
+    <span class="chip"><b id="speed">0</b> km/h</span>
+    <span class="chip best">🏆 <b id="best">–</b></span>
+    <button type="button" class="chip" id="btnMode" data-i18n-label="label.mode">🌙</button>
+    <button type="button" class="chip" id="btnSound" data-i18n-label="label.sound">🔊</button>
+    <button type="button" class="chip" id="btnLang" data-i18n="btn.lang" data-i18n-label="label.lang">EN</button>
+  </div>
+
+  <div id="msg" class="overlay">
+    <div>
+      <h1 id="msgTitle">Merate Christmas Race</h1>
+      <p id="msgText" class="menu" data-i18n="start.text"></p>
+      <p class="choose choose-title" data-i18n="start.choose"></p>
+      <div class="modes choose" id="modes" role="group">
+        <button type="button" data-mode="day">☀️ <span data-i18n="mode.day"></span></button>
+        <button type="button" data-mode="evening">🌙 <span data-i18n="mode.evening"></span></button>
+        <button type="button" data-mode="snow">❄️ <span data-i18n="mode.snow"></span></button>
+      </div>
+      <p class="keys-only menu"><small data-i18n="start.keys"></small></p>
+      <div class="menu">
+      <p id="tiltNote" hidden></p>
+      <p id="msgBest" class="record" hidden></p>
+      <button type="button" id="btnTilt" class="second" hidden></button>
+      <button type="button" id="btnGo" data-i18n="btn.go"></button>
+      </div>
+      <div class="menu-row menu">
+      <button type="button" id="btnRecords" class="plain" data-i18n="btn.records"></button>
+      <button type="button" id="btnHelp" class="plain" data-i18n="btn.help"></button>
+      <button type="button" id="btnShareGame" class="plain" data-i18n="btn.shareGame"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="records" class="overlay" hidden>
+    <div>
+      <h2 data-i18n="records.title"></h2>
+      <ul id="recordList"></ul>
+      <p><small data-i18n="records.note"></small></p>
+      <button type="button" id="btnShareRecords" data-i18n="btn.shareRecords"></button>
+      <button type="button" class="plain" data-close data-i18n="btn.close"></button>
+    </div>
+  </div>
+
+  <div id="help" class="overlay" hidden>
+    <div>
+      <h2 data-i18n="help.title"></h2>
+      <div class="steps">
+        <p data-i18n="help.goal"></p>
+        <p data-i18n="help.phone"></p>
+        <p data-i18n="help.keys"></p>
+        <p data-i18n="help.modes"></p>
+      </div>
+      <button type="button" class="plain" data-close data-i18n="btn.close"></button>
+    </div>
+  </div>
+
+  <div id="duel" class="overlay" hidden>
+    <div>
+      <h2 id="duelTitle" data-i18n="duel.title"></h2>
+      <p id="duelText"></p>
+      <canvas id="duelQr" hidden data-i18n-label="duel.qr"></canvas>
+      <input id="duelLink" hidden readonly data-i18n-label="duel.link">
+      <button type="button" id="duelStart" hidden data-i18n="btn.go"></button>
+      <details>
+        <summary data-i18n="duel.paste.summary"></summary>
+        <p data-i18n="duel.paste.text"></p>
+        <input id="duelPaste" data-i18n-placeholder="duel.paste.placeholder" data-i18n-label="duel.paste.placeholder">
+        <button type="button" id="duelPasteGo" class="plain" data-i18n="duel.paste.go"></button>
+      </details>
+      <button type="button" id="duelClose" class="plain" data-i18n="btn.close"></button>
+    </div>
+  </div>
+  <div id="countdown" hidden></div>
+  <div id="rotate"><div><span>📱</span><p data-i18n="rotate"></p></div></div>
+
+  <div class="pad left">
+    <button type="button" class="steer" data-key="left" data-i18n-label="label.left">◀</button>
+    <button type="button" class="steer" data-key="right" data-i18n-label="label.right">▶</button>
+  </div>
+  <div class="pad right">
+    <button type="button" data-key="handbrake" data-i18n-label="label.handbrake">⤳</button>
+    <button type="button" class="big" data-key="brake" id="padBrake" data-i18n-label="label.brake">▼</button>
+    <button type="button" class="big" data-key="gas" data-i18n-label="label.gas">▲</button>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
