@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice">
+  <!-- Merate by day, drawn for the game: the Brianza hills and the six monuments of the game in silhouette.
+       Left to right: Convento di Sabbioncello, Collegio Manzoni, Torre di Palazzo Prinetti,
+       Chiesa di Sant'Ambrogio, Villa Confalonieri, Osservatorio astronomico. -->
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbf7a"/><stop offset="1" stop-color="#5f8f58"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6f4a"/><stop offset="1" stop-color="#2f4630"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd54f" stop-opacity=".35"/><stop offset="1" stop-color="#ffd54f" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- Far hills -->
+  <path fill="url(#far)" d="M0 250 C140 190 260 200 380 225 S620 180 760 215 1000 230 1120 190 1380 150 1600 205 V420 H0Z"/>
+
+  <g fill="url(#near)">
+    <!-- Near hill on the left, with the convent on top -->
+    <path d="M0 300 C90 240 200 228 300 262 S420 300 470 310 V420 H0Z"/>
+    <!-- Convento di Sabbioncello: long building, roof, small bell tower -->
+    <path d="M110 250 h150 v-28 l-75 -22 l-75 22Z"/>
+    <path d="M232 222 v-62 h18 v62Z M228 160 l13 -16 l13 16Z"/>
+
+    <!-- The town: a continuous low line of roofs -->
+    <path d="M380 330 l30 -18 l30 18 h20 v-14 h40 v14 l25 -15 l25 15 h40 l30 -20 l30 20 h60 l25 -14 l25 14 h50 l30 -18 l30 18 h40 l25 -14 l25 14 h60 l30 -16 l30 16 h70 v90 H380Z"/>
+
+    <!-- Collegio Manzoni: big block with a pediment -->
+    <path d="M420 330 v-92 h190 v92Z M410 240 l105 -38 l105 38Z"/>
+
+    <!-- Torre di Palazzo Prinetti: tall square tower with battlements -->
+    <path d="M680 330 v-210 h56 v210Z"/>
+    <path d="M674 122 h68 v-16 h-10 v8 h-10 v-8 h-8 v8 h-12 v-8 h-8 v8 h-10 v-8 h-10Z"/>
+    <path d="M736 330 v-70 h90 v70Z M730 262 l51 -22 l51 22Z"/>
+
+    <!-- Chiesa di Sant'Ambrogio: church front and bell tower with spire -->
+    <path d="M880 330 v-100 l60 -40 l60 40 v100Z"/>
+    <path d="M1010 330 v-170 h34 v170Z M1006 162 l21 -58 l21 58Z"/>
+
+    <!-- Villa Confalonieri: long villa with a central body, garden trees -->
+    <path d="M1080 330 v-60 h220 v60Z M1150 272 v-28 h80 v28Z M1144 246 l46 -20 l46 20Z"/>
+    <circle cx="1070" cy="312" r="20"/><circle cx="1318" cy="308" r="24"/>
+
+    <!-- Hill on the right with the observatory -->
+    <path d="M1300 420 V320 C1380 250 1470 232 1600 245 V420Z"/>
+    <path d="M1440 252 v-34 h80 v34Z"/>
+    <path d="M1446 220 a34 34 0 0 1 68 0Z"/>
+  </g>
+
+  <!-- Slit of the observatory dome and lit windows -->
+  <g fill="#ffd54f" opacity="0">
+    <rect x="1477" y="188" width="6" height="32" opacity=".9"/>
+    <rect x="1458" y="230" width="8" height="10" opacity=".7"/><rect x="1494" y="230" width="8" height="10" opacity=".7"/>
+    <rect x="700" y="160" width="6" height="12" opacity=".8"/><rect x="710" y="220" width="6" height="12" opacity=".6"/>
+    <rect x="440" y="258" width="9" height="12" opacity=".7"/><rect x="475" y="258" width="9" height="12" opacity=".5"/>
+    <rect x="545" y="258" width="9" height="12" opacity=".7"/><rect x="580" y="288" width="9" height="12" opacity=".6"/>
+    <rect x="475" y="288" width="9" height="12" opacity=".8"/>
+    <rect x="930" y="262" width="20" height="30" rx="10" opacity=".55"/>
+    <rect x="1023" y="180" width="8" height="12" opacity=".7"/>
+    <rect x="1100" y="290" width="9" height="12" opacity=".6"/><rect x="1180" y="256" width="9" height="12" opacity=".8"/>
+    <rect x="1210" y="290" width="9" height="12" opacity=".6"/><rect x="1260" y="290" width="9" height="12" opacity=".7"/>
+    <rect x="150" y="232" width="8" height="10" opacity=".6"/><rect x="200" y="232" width="8" height="10" opacity=".7"/>
+  </g>
+  
+</svg>

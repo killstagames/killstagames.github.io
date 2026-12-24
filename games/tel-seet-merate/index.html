@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it" class="theme-snow">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Te'l seet - Merate</title>
+  <meta name="description" content="Quanto conosci Merate? Un quiz a timbri su storia, territorio, personaggi, arte, tradizioni e vita di oggi. Da 1 a 6 giocatori.">
+  <!-- Only the game's own files may load: no outside script, picture, font or address. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0b1026">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Te'l seet - Merate</span>
+    <span class="tools">
+      <!-- The language, only on the start screen. Each name is written in its own language, so it is never translated. -->
+      <span id="lang" class="lang" role="group" aria-label="Lingua" data-i18n-attr="aria-label:language">
+        <span class="globe" data-icon="lingua"></span>
+        <button type="button" data-lang="it" lang="it" aria-pressed="false">Italiano</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">English</button>
+      </span>
+      <button type="button" id="btnTheme" aria-label="Sfondo: Notte">🌙</button>
+      <button type="button" id="btnMute" aria-label="Suoni" aria-pressed="true" data-i18n-attr="aria-label:sounds">🔊</button>
+      <button type="button" id="btnQuit" data-i18n="quit" hidden>Esci</button>
+    </span>
+  </header>
+
+  <main>
+  <!-- Start: a short wizard in three steps (players, questions, time). Changed in place, never rebuilt. -->
+  <section id="setup" class="panel" hidden>
+    <h1 id="title" tabindex="-1">Te'l seet - Merate</h1>
+    <p class="lead" data-i18n="lead">Lo sai, Merate? Conquista i sei monumenti della città e rispondi alla domanda finale!</p>
+    <button type="button" id="btnResume" class="big" hidden>▶ Riprendi la partita</button>
+
+    <div id="wizard" class="wizard">
+      <!-- The three steps; the drawings (data-icon) are filled in by game.js. -->
+      <ol id="steps" class="steps" aria-label="Passi" data-i18n-attr="aria-label:steps">
+        <li><button type="button" data-step="1" aria-label="Passo 1 di 3: Giocatori" data-i18n-attr="aria-label:stepAria1"><span class="dot" data-icon="giocatori"></span><span class="lbl" data-i18n="stepPlayers">Giocatori</span></button></li>
+        <li><button type="button" data-step="2" aria-label="Passo 2 di 3: Domande" data-i18n-attr="aria-label:stepAria2"><span class="dot" data-icon="domande"></span><span class="lbl" data-i18n="stepQuestions">Domande</span></button></li>
+        <li><button type="button" data-step="3" aria-label="Passo 3 di 3: Tempo" data-i18n-attr="aria-label:stepAria3"><span class="dot" data-icon="tempo"></span><span class="lbl" data-i18n="stepTime">Tempo</span></button></li>
+      </ol>
+
+      <!-- Before the three steps: only the six monuments and "Avanti"; the questions appear after it. -->
+      <div class="step" data-step="0"></div>
+
+      <div class="step" data-step="1" role="group" aria-labelledby="stepTitle1" hidden>
+        <div class="stephead">
+          <span class="sicon" data-icon="giocatori"></span>
+          <h2 id="stepTitle1" tabindex="-1"><small data-i18n="step1">Passo 1 di 3</small> <span data-i18n="howMany">Quanti giocatori?</span></h2>
+        </div>
+        <div id="count" class="row wrap" role="group" aria-label="Numero di giocatori" data-i18n-attr="aria-label:playerCount"></div>
+        <p class="sub" data-i18n="yourNames">Come vi chiamate?</p>
+        <div id="names"></div>
+      </div>
+
+      <div class="step" data-step="2" role="group" aria-labelledby="stepTitle2" hidden>
+        <div class="stephead">
+          <span class="sicon" data-icon="domande"></span>
+          <h2 id="stepTitle2" tabindex="-1"><small data-i18n="step2">Passo 2 di 3</small> <span data-i18n="whichQuestions">Che domande volete?</span></h2>
+        </div>
+        <div id="level" class="choices" role="group" aria-label="Difficoltà" data-i18n-attr="aria-label:difficulty">
+          <button type="button" data-level="facile"><strong data-i18n="easy">Facili</strong><small data-i18n="easyMore">Alla portata di tutti, per cominciare</small></button>
+          <button type="button" data-level="tutte"><strong data-i18n="all">Tutte</strong><small data-i18n="allMore">Facili e difficili, mescolate</small></button>
+          <button type="button" data-level="esperti"><strong data-i18n="expert">Da esperti</strong><small data-i18n="expertMore">Le più difficili, per chi conosce Merate</small></button>
+        </div>
+      </div>
+
+      <div class="step" data-step="3" role="group" aria-labelledby="stepTitle3" hidden>
+        <div class="stephead">
+          <span class="sicon" data-icon="tempo"></span>
+          <h2 id="stepTitle3" tabindex="-1"><small data-i18n="step3">Passo 3 di 3</small> <span data-i18n="timeToAnswer">Tempo per rispondere</span></h2>
+        </div>
+        <div id="clock" class="choices" role="group" aria-label="Tempo per rispondere" data-i18n-attr="aria-label:timeToAnswer">
+          <button type="button" data-clock="1"><strong data-i18n="seconds20">20 secondi</strong><small data-i18n="seconds20More">La barra corre: rispondi prima che finisca</small></button>
+          <button type="button" data-clock="0"><strong data-i18n="noRush">Senza fretta</strong><small data-i18n="noRushMore">Niente orologio, pensateci con calma</small></button>
+        </div>
+        <p id="recap" class="recap"></p>
+      </div>
+
+      <div class="wnav">
+        <button type="button" id="btnBack" class="back" data-i18n="back">← Indietro</button>
+        <button type="button" id="btnForward" class="go" data-i18n="forward">Avanti →</button>
+        <button type="button" id="btnStart" class="go" data-i18n="start">Si comincia!</button>
+      </div>
+    </div>
+
+    <!-- The six monuments: shown with step 1 only. -->
+    <div id="monuments">
+      <p class="sub" data-i18n="sixMonuments">I sei monumenti da conquistare</p>
+      <!-- The monuments sit on the six points of a star; in its middle, a playing card that starts the game. -->
+      <div class="starfield">
+        <ul id="legend" class="legend"></ul>
+        <button type="button" id="btnPlay" class="playcard">
+          <span class="pip" aria-hidden="true">★</span>
+          <span class="face" data-i18n="play">Gioca</span>
+          <span class="pip" aria-hidden="true">★</span>
+        </button>
+      </div>
+    </div>
+
+    <details class="how">
+      <summary data-i18n="howTo">Come si gioca</summary>
+      <ul>
+        <li data-i18n="rule1">Ogni monumento è una categoria di domande. A turno si pescano due carte e se ne sceglie una.</li>
+        <li data-i18n="rule2">Servono 3 risposte giuste per conquistare un monumento.</li>
+        <li data-i18n="rule3">Risposta giusta: giochi ancora (al massimo 3 domande per turno). Sbagliata o fuori tempo: il turno passa.</li>
+        <li data-i18n="rule4">Se rispondi giusto su un monumento già conquistato, al prossimo giro scegli tu.</li>
+        <li data-i18n="rule5">Conquistati tutti e sei, ti aspetta la domanda finale: chi la indovina per primo vince (19 risposte giuste in tutto).</li>
+        <li data-i18n="rule6">Da soli: prova ad arrivare in fondo con meno domande possibile.</li>
+      </ul>
+    </details>
+    <p class="hint" id="total"></p>
+  </section>
+
+  <!-- The table: everybody's route and the draw. -->
+  <section id="table" class="panel" hidden>
+    <p id="turnLine" class="lead"></p>
+    <div id="choice" class="cards" role="group" aria-label="Carte da scegliere" data-i18n-attr="aria-label:cardsToChoose"></div>
+    <button type="button" id="btnDraw" class="deck" data-i18n="drawTwo">Pesca due carte</button>
+    <!-- The current player's Merate: the monuments won light up on the map. -->
+    <div id="mapCard"></div>
+    <div id="board"></div>
+  </section>
+
+  <!-- One question. -->
+  <section id="question" class="panel" hidden>
+    <div class="qhead">
+      <p id="qCat" class="chip"></p>
+      <div id="qClock" class="clock" role="progressbar" aria-label="Secondi rimasti" data-i18n-attr="aria-label:secondsLeft" aria-valuemin="0" aria-valuemax="20" hidden><span id="qSeconds"></span></div>
+    </div>
+    <h2 id="qText"></h2>
+    <div id="qOptions" class="options" role="group"></div>
+    <div id="qResult" hidden>
+      <p id="qVerdict" class="verdict"></p>
+      <p id="qExplain"></p>
+      <button type="button" id="btnNext" class="big go" data-i18n="next">Avanti</button>
+    </div>
+  </section>
+
+  <!-- The end. -->
+  <section id="win" class="panel" hidden>
+    <h1 id="winTitle" tabindex="-1"></h1>
+    <p id="winLine" class="lead"></p>
+    <div id="winMap"></div>
+    <div id="winBoard"></div>
+    <button type="button" id="btnAgain" class="big go" data-i18n="newGame">Nuova partita</button>
+  </section>
+  </main>
+  <!-- What just happened, in words, for people who play by ear with a screen reader. Never shown, never hidden from them. -->
+  <p id="live" class="sr" role="status" aria-live="polite"></p>
+
+  <footer class="foot">
+    <p><span data-i18n="footer">Domande scritte da KillSta Games a partire da fonti pubbliche. Trovi un errore? Scrivi a</span> <a href="mailto:killstabra@gmail.com">killstabra@gmail.com</a></p>
+    <p data-i18n="about">Gioco indipendente di KillSta Games, non collegato al Comune di Merate né agli enti e alle società citati nelle domande. Non raccoglie dati: nomi e punteggi restano solo su questo dispositivo.</p>
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/game.js"></script>
+  <script src="install.js"></script>
+</body>
+</html>

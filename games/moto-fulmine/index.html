@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Moto Fulmine</title>
+  <meta name="description" content="Corsa in moto contro il computer: schiva gli ostacoli e taglia il traguardo per primo in otto piste.">
+  <meta name="theme-color" content="#1d2433">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #1d2433; color: #f8f9fa; font-family: "Segoe UI", Arial, sans-serif; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    canvas, #pad button { touch-action: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #frame { position: relative; aspect-ratio: 2 / 3; height: 100%; max-width: 100%; max-height: 100%; }
+    @media (max-aspect-ratio: 2/3) { #frame { width: 100%; height: auto; } }
+    canvas { display: block; width: 100%; height: 100%; background: #1d2433; }
+    .panel { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; background: rgba(29, 36, 51, .86); }
+    .panel[hidden] { display: none; }
+    h1 { margin: 0; font-size: clamp(30px, 9vmin, 52px); color: #ffd166; text-shadow: 0 4px 0 #e63946; letter-spacing: 1px; }
+    h2 { margin: 0; font-size: clamp(26px, 7vmin, 42px); color: #ffd166; }
+    p { margin: 0; font-size: clamp(15px, 3.4vmin, 19px); line-height: 1.4; max-width: 26em; }
+    .levels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(100%, 400px); }
+    button { font: inherit; font-weight: 700; color: #1d2433; background: #ffd166; border: 3px solid #1d2433; border-radius: 16px; padding: 12px 18px; font-size: clamp(17px, 4vmin, 22px); cursor: pointer; box-shadow: 0 5px 0 #b8860b; }
+    button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b8860b; }
+    button:focus-visible { outline: 4px solid #fff; outline-offset: 2px; }
+    button[disabled] { background: #6b7385; color: #c9cedb; box-shadow: 0 5px 0 #3d4456; cursor: not-allowed; }
+    .level { display: flex; align-items: center; gap: 8px; text-align: left; padding: 8px 10px; font-size: clamp(14px, 3.3vmin, 18px); border-radius: 14px; min-width: 0; }
+    .level .icon { font-size: 1.4em; }
+    .level .name { flex: 1; }
+    .level small { display: block; font-weight: 400; font-size: .7em; opacity: .8; }
+    .panel.podium { background: transparent; justify-content: flex-end; padding-bottom: 22px; }
+    .panel.podium h2, .panel.podium p, .panel.podium .ghost { display: none; }
+    .ghost { background: transparent; color: #f8f9fa; border-color: #f8f9fa; box-shadow: none; }
+    #mute { position: absolute; top: 8px; right: 8px; z-index: 5; min-width: 44px; min-height: 44px; padding: 6px 10px; font-size: 18px; border-radius: 12px; box-shadow: none; background: rgba(248, 249, 250, .85); }
+    #pause { position: absolute; top: 60px; right: 8px; z-index: 5; min-width: 44px; min-height: 44px; padding: 6px 10px; font-size: 18px; border-radius: 12px; box-shadow: none; background: rgba(248, 249, 250, .85); }
+    #pause[hidden] { display: none; }
+    #pad { position: absolute; left: 0; right: 0; bottom: 0; display: none; justify-content: space-between; padding: 14px; pointer-events: none; }
+    #pad.on { display: flex; }
+    #pad button { pointer-events: auto; width: 26%; aspect-ratio: 1; font-size: 34px; border-radius: 50%; background: rgba(255, 209, 102, .8); box-shadow: none; }
+    .links { font-size: clamp(13px, 3vmin, 16px); }
+    .links a { color: #ffd166; padding: 6px 4px; touch-action: manipulation; }
+    .links a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .keys { display: inline-block; border: 2px solid #f8f9fa; border-radius: 8px; padding: 1px 8px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="frame">
+      <canvas id="game" width="480" height="720" role="img" aria-label="Moto Fulmine"></canvas>
+      <button id="pause" type="button" aria-label="Pausa" aria-pressed="false" hidden>⏸</button>
+      <button id="mute" type="button" aria-label="Audio" aria-pressed="true">🔊</button>
+
+      <div id="pad">
+        <button type="button" data-key="left">◀</button>
+        <button type="button" data-key="brake">▼</button>
+        <button type="button" data-key="right">▶</button>
+      </div>
+
+      <main id="menu" class="panel">
+        <h1 data-t="title"></h1>
+        <p data-t="intro"></p>
+        <div class="levels" id="levels"></div>
+        <p id="how"></p>
+        <p class="links"><a href="../../gioco-moto-fulmine.html">← KillSta Games</a> · <a href="../../privacy.html">Privacy</a></p>
+      </main>
+
+      <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+      <section id="result" class="panel" role="dialog" aria-labelledby="resultTitle" aria-describedby="resultText" hidden>
+        <h2 id="resultTitle"></h2>
+        <p id="resultText"></p>
+        <button type="button" id="resultMain"></button>
+        <button type="button" id="resultMenu" class="ghost" data-t="toMenu"></button>
+      </section>
+    </div>
+  </div>
+  <script src="js/game.js"></script>
+</body>
+</html>
