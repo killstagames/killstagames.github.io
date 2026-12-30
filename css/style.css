@@ -1,0 +1,729 @@
+/* Dark theme (default). */
+:root {
+  --bg: #0c0a17;
+  --surface: #17142a;
+  --surface-2: #211d3a;
+  --line: #2f2a52;
+  --text: #f1effb;
+  --muted: #a7a2c9;
+  --accent: #39ff9c;
+  --warm: #ffc94d;
+  --glow: 0 0 28px rgba(57, 255, 156, .45);
+  --hero-pink: rgba(255, 61, 129, .28);
+  --hero-green: rgba(57, 255, 156, .18);
+  --shadow: 0 14px 36px rgba(0, 0, 0, .45);
+  --radius: 16px;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f3ff;
+  --surface: #ffffff;
+  --surface-2: #ebe7fb;
+  --line: #d6d0f0;
+  --text: #1b1736;
+  --muted: #57527a;
+  --accent: #067a48;
+  --warm: #9a5b00;
+  --glow: none;
+  --hero-pink: rgba(255, 61, 129, .16);
+  --hero-green: rgba(20, 200, 120, .16);
+  --shadow: 0 14px 32px rgba(60, 40, 120, .16);
+  color-scheme: light;
+}
+
+/* Snow theme: the default one (js/prefs.js). A bright winter day. */
+:root[data-theme="snow"] {
+  --bg: #eaf3fb;
+  --surface: #ffffff;
+  --surface-2: #d9e8f6;
+  --line: #b4cde4;
+  --text: #14233f;
+  --muted: #33466b;
+  --accent: #045c37;
+  --warm: #6b3a00;
+  --glow: none;
+  --shadow: 0 14px 32px rgba(40, 80, 130, .2);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+a { color: var(--accent); }
+
+[hidden] { display: none !important; }
+
+/* Only the visitor's language is shown. */
+html[lang="it"] [data-lang="en"],
+html[lang="en"] [data-lang="it"] { display: none !important; }
+
+/* ---- Hero and menu ---- */
+
+.hero {
+  padding: 0 20px 72px;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(60% 80% at 85% 0%, var(--hero-pink), transparent 70%),
+    radial-gradient(50% 70% at 10% 10%, var(--hero-green), transparent 70%);
+}
+
+.hero--compact { padding-bottom: 0; }
+
+.nav,
+.hero__content,
+.section,
+.footer {
+  max-width: 1080px;
+  margin-inline: auto;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-block: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-decoration: none;
+}
+
+.brand b { color: var(--accent); }
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.nav__links a {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav__links a:hover { color: var(--text); }
+
+.switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.switch__item {
+  min-width: 36px;
+  min-height: 30px;
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.switch__item[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.hero__content { padding-top: 56px; }
+
+/* Snow on the home page: a daytime sky and two layers of falling flakes.
+   Only in the snow theme; visitors who asked for less motion see everything standing still. */
+[data-theme="snow"] .home {
+  background: linear-gradient(180deg, #86bdea, #a5cff0 700px, #b9d8f2);
+}
+
+[data-theme="snow"] .home .hero {
+  padding-bottom: 24px;
+  border-bottom: 0;
+  background: none;
+}
+
+/* The flakes fall over the whole window and stay behind text and cards while the page scrolls. */
+[data-theme="snow"] .home::before,
+[data-theme="snow"] .home::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -300px 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20px 30px, #fff 3px, transparent 4.5px),
+    radial-gradient(circle at 110px 90px, #fff 2px, transparent 3px),
+    radial-gradient(circle at 60px 160px, #fff 2.5px, transparent 4px),
+    radial-gradient(circle at 170px 200px, #fff 1.5px, transparent 2.5px);
+  background-size: 200px 220px;
+  animation: hero-snow 11s linear infinite;
+}
+
+[data-theme="snow"] .home::after {
+  --fall: 300px;
+  background-size: 260px 300px;
+  opacity: .75;
+  animation-duration: 19s;
+}
+
+@keyframes hero-snow { to { transform: translateY(var(--fall, 220px)); } }
+
+/* Christmas greeting at the top of the home page. Christmas is over: delete this block and the one in index.html. */
+.xmas {
+  --greeting: #ffe08a;
+  position: relative;
+  margin: 0 0 40px;
+  padding: 44px 34px;
+  text-align: center;
+}
+
+:root:not([data-theme="dark"]) .xmas { --greeting: #97091f; }
+
+/* The frame is a string of Christmas lights; two more layers make odd and even bulbs glow in turn, slowly.
+   Stopping the wheel of names stops the lights too. */
+.xmas::before,
+.xmas::after,
+.xmas__lights {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 36px solid transparent;
+  border-image: url("../assets/christmas-lights.svg") 36 round;
+  pointer-events: none;
+}
+
+.xmas::before,
+.xmas::after { z-index: 1; animation: lights-glow 1.6s ease-in-out infinite alternate; }
+.xmas::before { border-image-source: url("../assets/christmas-lights-glow-a.svg"); }
+.xmas::after { border-image-source: url("../assets/christmas-lights-glow-b.svg"); animation-delay: -1.6s; }
+
+.xmas:has(.xmas__wheel[aria-pressed="true"])::before,
+.xmas:has(.xmas__wheel[aria-pressed="true"])::after { animation-play-state: paused; }
+
+@keyframes lights-glow { from { opacity: 1; } to { opacity: .1; } }
+
+.xmas__title {
+  margin: 0;
+  color: var(--greeting);
+  font-size: clamp(1.5rem, 5vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.xmas__by { margin: 6px 0 0; font-size: 1rem; }
+
+/* The two names turn on a wheel: six faces around a drum, each name three times. A click on the wheel stops it
+   (js/app.js). Visitors who asked for less motion get the plain line above instead; screen readers always read that line. */
+.xmas__spin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 1.15rem;
+}
+
+.xmas__wheel {
+  position: relative;
+  width: 10.5em;
+  height: 3.6em;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(var(--surface-2), var(--surface) 50%, var(--surface-2));
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  perspective: 14em;
+  cursor: pointer;
+}
+
+.xmas__drum {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: names-wheel 9s linear infinite;
+}
+
+.xmas__wheel[aria-pressed="true"] .xmas__drum { animation-play-state: paused; }
+
+.xmas__drum span {
+  position: absolute;
+  inset: calc(50% - .85em) 0 auto;
+  line-height: 1.7em;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  transform: rotateX(calc(var(--face, 0) * -60deg)) translateZ(1.47em);
+}
+
+.xmas__drum span:nth-child(2) { --face: 1; }
+.xmas__drum span:nth-child(3) { --face: 2; }
+.xmas__drum span:nth-child(4) { --face: 3; }
+.xmas__drum span:nth-child(5) { --face: 4; }
+.xmas__drum span:nth-child(6) { --face: 5; }
+
+@keyframes names-wheel {
+  from { transform: translateZ(-1.47em) rotateX(0deg); }
+  to { transform: translateZ(-1.47em) rotateX(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) { .xmas__spin { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .xmas__by { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--warm);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+
+.glow {
+  color: var(--accent);
+  text-shadow: var(--glow);
+}
+
+.lead {
+  max-width: none;
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 1.125rem;
+}
+
+/* On the home page the intro stays on one line when the screen is wide enough. */
+.hero__content .lead { max-width: none; }
+
+/* On wide screens the button stands to the right of the lead text; on phones it stays below. */
+@media (min-width: 800px) {
+  .hero__row { display: flex; align-items: center; gap: 24px; }
+  .hero__row .lead { margin-bottom: 0; }
+  .hero__row .button { flex: none; margin-inline: auto; }
+}
+
+/* ---- Buttons ---- */
+
+.button {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+}
+
+.button:hover { transform: translateY(-2px); }
+
+/* Keyboard focus: every link and button shows a thick frame, never colour alone. */
+:is(a, button, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--warm);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:is(.button, .switch__item):focus-visible { border-radius: 999px; }
+.card:focus-visible { border-radius: var(--radius); }
+main:focus { outline: none; }
+
+.button--primary {
+  border-color: transparent;
+  background: #39ff9c;
+  color: #06281a;
+  box-shadow: 0 8px 28px rgba(57, 255, 156, .3);
+}
+
+/* ---- Sections ---- */
+
+.section { padding: 56px 20px 0; }
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+h2 { margin: 0; font-size: 1.75rem; font-weight: 800; }
+
+.section__head p { margin: 0; color: var(--muted); }
+
+.grid,
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+
+/* ---- Game cards ---- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform .18s, border-color .18s, box-shadow .18s;
+}
+
+a.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.card__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+}
+
+.card__emoji {
+  font-size: 4rem;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
+}
+
+.card--soon .card__cover { filter: saturate(.6); }
+
+.card--featured {
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
+  border: 2px solid var(--accent);
+  box-shadow: var(--glow), var(--shadow);
+}
+
+.card--featured .card__cover { filter: none; }
+
+.card--featured .card__body { gap: 14px; padding: 24px; }
+.card--featured h3 { font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1.15; }
+.card--featured .card__text { font-size: 1.1rem; }
+.card--featured .card__badge { padding: 6px 14px; font-size: .9rem; }
+
+.card__featured {
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.card--featured .card__cta {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: #39ff9c;
+  color: #06281a;
+  font-size: 1.1rem;
+  box-shadow: 0 8px 28px rgba(57, 255, 156, .3);
+}
+
+
+@media (min-width: 800px) {
+  .card--featured { flex-direction: row; }
+  .card--featured .card__cover { flex: 1.9 1 0; aspect-ratio: auto; min-height: 440px; }
+  .card--featured .card__body { flex: 1 1 0; justify-content: center; padding: 40px; }
+}
+
+.card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(12, 10, 23, .82);
+  color: #ffc94d;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.card__title { margin: 0; font-size: 1.15rem; }
+
+.card__text { margin: 0; color: var(--muted); font-size: .95rem; }
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card__tags li {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+.card__cta {
+  margin-top: auto;
+  padding-top: 6px;
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.card--soon .card__cta { color: var(--muted); font-weight: 600; }
+
+.card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---- A game's own page ---- */
+
+.game { max-width: 1080px; }
+
+.game h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+
+.game__back {
+  display: inline-block;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.game__cover,
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.game__cover { box-shadow: var(--shadow); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 24px 0 0;
+}
+
+.facts div {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.facts dd { margin: 2px 0 0; font-weight: 700; }
+
+.game__section { margin-top: 44px; }
+
+.game__section h2 { margin-bottom: 14px; font-size: 1.5rem; }
+
+.game__section p,
+.game__list { color: var(--muted); }
+
+.game__list { margin: 0; padding-left: 1.3rem; }
+
+.game__list li { margin-bottom: 6px; }
+
+ol.game__list li::marker { color: var(--accent); font-weight: 800; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+
+.gallery__item { transition: transform .18s; }
+
+.gallery__item:hover { transform: scale(1.02); }
+
+.ways { margin-top: 20px; }
+
+.way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.way__icon { font-size: 2rem; line-height: 1; }
+
+.way h3 { margin: 0; font-size: 1.15rem; }
+
+.way p { margin: 6px 0 0; }
+
+.way .button { margin-top: auto; }
+
+.goals {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.goals li {
+  padding: 14px 18px;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface);
+}
+
+/* ---- Footer ---- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 48px 20px 32px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.footer p { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }
+
+/* ---- Text pages (privacy) ---- */
+
+.prose { max-width: 1080px; }
+
+.prose h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+
+.prose h2 { margin-top: 40px; font-size: 1.4rem; }
+
+.prose p,
+.prose li { color: var(--muted); }
+
+.prose :is(strong, b) { color: var(--text); }
+
+/* Visitors who asked their device for less motion get no sliding, lifting or blinking. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .button:hover, a.card:hover, .gallery__item:hover { transform: none; }
+}
+
+/* "All games" link on a game page: blinks gently so it is easy to find. */
+@keyframes back-blink { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.game__back { animation: back-blink 1.2s ease-in-out 4; } /* about 5 seconds, then it stays still */
+.game__back:hover, .game__back:focus-visible { animation: none; }
+@media (prefers-reduced-motion: reduce) { .game__back { animation: none; } }
+
+/* "Want to collaborate?" heading that is itself the mail button. */
+.button--title { padding: 14px 28px; font-size: inherit; font-weight: 800; }
+
+/* ---- Accessibility helpers ---- */
+
+/* "Skip to the content": the first thing the Tab key reaches, hidden until then. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--warm);
+  color: var(--bg);
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Table of the accessibility page: scrolls sideways on a narrow phone instead of breaking the page. */
+.table-wrap { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; }
+.prose :is(th, td) { padding: 8px 10px; border: 1px solid var(--line); color: var(--muted); text-align: left; vertical-align: top; }
+.prose th { color: var(--text); background: var(--surface); }
+
+/* Windows high-contrast mode: buttons keep a visible edge. */
+@media (forced-colors: active) {
+  .button, .card, .switch__item { border: 1px solid ButtonText; }
+  .switch__item[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
